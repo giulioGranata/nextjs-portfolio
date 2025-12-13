@@ -21,9 +21,9 @@ const skills = [
 
 export default function AboutPage() {
   return (
-    <div className="container mx-auto px-4 py-8 space-y-12">
-      <h1 className="text-5xl font-bold text-gray-800 dark:text-gray-200">
-        About me.
+    <div className="container mx-auto px-4 py-8 pt-24 space-y-12">
+      <h1 className="text-5xl font-heading font-bold text-foreground">
+        About me
       </h1>
       <Card className="text-lg leading-8">
         <CardHeader>

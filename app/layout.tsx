@@ -7,9 +7,13 @@ import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Nunito_Sans } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 
-const font = Nunito_Sans({ subsets: ["latin"], weight: ["400", "700"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+});
 
 export const metadata: Metadata = {
   title: "Giulio Granata - Portfolio",
@@ -23,7 +27,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${font.className}`}>
+      <body
+        className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}
+      >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="flex flex-col min-h-screen bg-background/80 backdrop-blur-sm">
             <AnimatedGridPattern
