@@ -1,8 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 
-const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL;
-const githubUrl = process.env.NEXT_PUBLIC_GITHUB_URL;
+export const linkedinUrl =
+  process.env.NEXT_PUBLIC_LINKEDIN_URL ||
+  "https://www.linkedin.com/in/giulio-granata-212687111/";
+const githubUrl =
+  process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/giulioGranata";
 const email = process.env.NEXT_PUBLIC_EMAIL;
 
 const SocialLinks = () => {

@@ -16,8 +16,12 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Giulio Granata - Portfolio",
-  description: "Senior Frontend Developer specialized in React and Next.js",
+  title: {
+    default: "Giulio Granata | Frontend Developer in Milan",
+    template: "%s | Giulio Granata",
+  },
+  description:
+    "Giulio Granata, frontend developer in Milan. Explore my work with Angular, React and Next.js across ecommerce and healthcare.",
 };
 
 export default function RootLayout({
@@ -38,11 +42,11 @@ export default function RootLayout({
               duration={3}
               className={cn(
                 "[mask-image:radial-gradient(500px_circle_at_center,white,transparent)]",
-                "inset-x-0 inset-y-[-10%] h-[100%] skew-y-12"
+                "motion-reduce:hidden inset-x-0 inset-y-[-10%] h-[100%] skew-y-12"
               )}
             />
             <Navbar />
-            <main className="flex-grow">
+            <main className="relative flex-grow">
               <AnimatedPageTransition>{children}</AnimatedPageTransition>
             </main>
             <Footer />
