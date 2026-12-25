@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 210 33% 98%;
     --foreground: 224 71.4% 4.1%;
 
     --card: 0 0% 100%;
@@ -13,14 +13,14 @@
     --popover: 0 0% 100%;
     --popover-foreground: 224 71.4% 4.1%;
 
-    --primary: 174.7 83.9% 25%;
+    --primary: 175 83% 23%;
     --primary-foreground: 210 20% 98%;
 
     --secondary: 220 14.3% 95.9%;
     --secondary-foreground: 220.9 39.3% 11%;
 
     --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 41%;
+    --muted-foreground: 215 18% 35%;
 
     --accent: 220 14.3% 95.9%;
     --accent-foreground: 220.9 39.3% 11%;
@@ -30,14 +30,14 @@
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 174.7 83.9% 25%;
+    --ring: 175 83% 23%;
 
     --radius: 0.75rem;
 
     --toast: 0 0% 100%;
     --toast-foreground: 224 71.4% 4.1%;
     --toast-border: 220 13% 91%;
-    --toast-description: 220 8.9% 41%;
+    --toast-description: 215 18% 35%;
   }
 
   .dark {
@@ -50,7 +50,7 @@
     --popover: 222 47% 11%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 173.4 80.4% 40%; /* Teal 500 */
+    --primary: 171 66% 64%; /* Teal 500 */
     --primary-foreground: 222 47.4% 11.2%;
 
     --secondary: 217 33% 17%;
@@ -59,7 +59,7 @@
     --muted: 217 33% 17%;
     --muted-foreground: 215 20.2% 65.1%;
 
-    --accent: 173.4 80.4% 40%;
+    --accent: 171 66% 64%;
     --accent-foreground: 222 47.4% 11.2%;
 
     --destructive: 0 62.8% 30.6%;
@@ -67,7 +67,7 @@
 
     --border: 217 33% 17%;
     --input: 217 33% 17%;
-    --ring: 173.4 80.4% 40%;
+    --ring: 171 66% 64%;
 
     --toast: 222 47% 11%;
     --toast-foreground: 210 40% 98%;
@@ -85,14 +85,37 @@
   }
 }
 
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-bold tracking-tight;
   }
-  50% {
-    background-position: 100% 50%;
+  h1 {
+    font-size: clamp(2.2rem, 4.1vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.055em;
   }
-  100% {
-    background-position: 0% 50%;
+}
+@layer components {
+  .frame {
+    @apply mx-auto w-[89%] max-w-[1136px];
   }
+  .split {
+    @apply grid items-start gap-12 lg:grid-cols-[40%_1fr] lg:gap-0;
+  }
+  .profile {
+    @apply lg:sticky lg:top-10 lg:pr-8;
+  }
+  .split > :nth-child(2) {
+    @apply lg:border-l lg:pl-12 xl:pl-16;
+  }
+  .copy {
+    @apply leading-7 text-muted-foreground;
+  }
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
 }

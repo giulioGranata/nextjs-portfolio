@@ -1,58 +1,111 @@
-import SocialLinks from "@/components/social-links";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Box,
+  CalendarDays,
+  PanelsTopLeft,
+  MapPin,
+} from "lucide-react";
 import Link from "next/link";
+import SocialLinks from "@/components/social-links";
 
-const Page = () => {
+const projects = [
+  {
+    title: "3D product configurator",
+    company: "Tailoor",
+    icon: Box,
+    description:
+      "I worked on a configurator that previews bespoke products directly in the browser. The storefront used React and Next.js, with multiple micro-frontends sharing a monorepo.",
+    tech: ["React", "Next.js", "Micro-frontends"],
+  },
+  {
+    title: "Patient booking",
+    company: "TuoTempo",
+    icon: CalendarDays,
+    description:
+      "I helped move a white-label booking flow from Backbone.js and Handlebars to React. We documented shared components in Storybook so different booking screens could use the same controls.",
+    tech: ["React", "Storybook", "Backbone.js"],
+  },
+  {
+    title: "Product imagery and subscriptions",
+    company: "Laike.me at Tailoor",
+    icon: PanelsTopLeft,
+    description:
+      "I worked on the interfaces for generating product images with AI and managing subscriptions. My work at Tailoor also covered four dashboards.",
+    tech: [],
+  },
+];
+
+export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center pt-28 pb-10 min-h-[calc(100svh-80px)] px-4 sm:px-6 lg:px-8 overflow-hidden relative">
-      <div className="max-w-4xl w-full text-center space-y-8 relative z-10">
-        <div className="space-y-4">
-          <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary text-sm font-medium tracking-wide border border-primary/20">
-            Frontend Developer · Milan, Italy
-          </span>
-          <h1 className="text-4xl sm:text-6xl lg:text-8xl font-heading font-bold tracking-tight text-foreground">
-            I&apos;m{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-800 to-cyan-700 dark:from-teal-300 dark:to-cyan-400">
-              Giulio Granata
-            </span>
-          </h1>
-        </div>
-
-        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          I build web applications with Angular, React and Next.js. In over a
-          decade in software, I’ve worked on everything from appointment booking
-          to a 3D configurator for bespoke products.
+    <div className="split">
+      <div className="profile">
+        <h1>Giulio Granata</h1>
+        <p className="mt-2 text-2xl font-heading font-medium tracking-tight text-primary">
+          Frontend developer
         </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-          <Button
-            asChild
-            size="lg"
-            className="rounded-full w-full sm:w-auto font-semibold text-md h-12 px-8"
-            variant="glow"
+        <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+          <MapPin size={16} aria-hidden="true" /> Milan, Italy
+        </p>
+        <p className="mt-6 max-w-sm leading-7 text-muted-foreground">
+          I’ve spent over a decade in software. At{" "}
+          <strong className="font-semibold text-foreground">CoreView</strong>, I
+          work on the Angular frontend, improving features and fixing bugs.
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-5">
+          <Link
+            className="inline-flex items-center gap-3 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:underline"
+            href="/contact"
           >
-            <Link href="/contact">
-              Let&apos;s Talk <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="rounded-full w-full sm:w-auto font-medium text-md h-12 px-6 border-primary/20 hover:bg-primary/5"
-          >
-            <Link href="/experience">Explore my work</Link>
-          </Button>
+            Get in touch <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <SocialLinks />
         </div>
-
-        <SocialLinks />
       </div>
-
-      {/* Background Decorative Elements */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/20 rounded-full blur-3xl -z-10 opacity-20 pointer-events-none motion-safe:animate-pulse" />
+      <section aria-labelledby="projects">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-5">
+          <h2 id="projects" className="text-xl">
+            Selected work
+          </h2>
+          <Link
+            href="/experience"
+            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+          >
+            Experience <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        {projects.map(({ title, icon: Icon, company, description, tech }) => (
+          <article
+            key={title}
+            className="grid grid-cols-[auto_1fr] gap-4 border-b py-7 last:border-0 sm:gap-5"
+          >
+            <Icon
+              size={25}
+              strokeWidth={1.6}
+              aria-hidden="true"
+              className="mt-1 text-primary"
+            />
+            <div>
+              <h3 className="text-xl leading-tight sm:text-2xl">{title}</h3>
+              <p className="mt-1 text-sm font-medium text-primary">{company}</p>
+              <p className="mt-3 leading-relaxed text-muted-foreground">
+                {description}
+              </p>
+              {tech.length > 0 && (
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {tech.map((tool) => (
+                    <li
+                      key={tool}
+                      className="rounded bg-secondary px-2 py-1 font-mono text-xs text-secondary-foreground"
+                    >
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
     </div>
   );
-};
-
-export default Page;
+}

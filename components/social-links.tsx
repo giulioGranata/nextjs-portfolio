@@ -10,9 +10,14 @@ const email = process.env.NEXT_PUBLIC_EMAIL;
 
 const SocialLinks = () => {
   return (
-    <div className="flex justify-center space-x-4">
+    <div className="flex justify-center gap-1">
       {linkedinUrl && (
-        <Button variant="ghost" size="icon" asChild>
+        <Button
+          className="h-10 w-10 border bg-background"
+          variant="ghost"
+          size="icon"
+          asChild
+        >
           <a
             href={linkedinUrl}
             aria-label="LinkedIn"
@@ -24,7 +29,12 @@ const SocialLinks = () => {
         </Button>
       )}
       {githubUrl && (
-        <Button variant="ghost" size="icon" asChild>
+        <Button
+          className="h-10 w-10 border bg-background"
+          variant="ghost"
+          size="icon"
+          asChild
+        >
           <a
             href={githubUrl}
             aria-label="GitHub"
@@ -36,7 +46,12 @@ const SocialLinks = () => {
         </Button>
       )}
       {email && (
-        <Button variant="ghost" size="icon" asChild>
+        <Button
+          className="h-10 w-10 border bg-background"
+          variant="ghost"
+          size="icon"
+          asChild
+        >
           <a href={`mailto:${email}`} aria-label="Email">
             <FaEnvelope className="h-5 w-5" />
           </a>

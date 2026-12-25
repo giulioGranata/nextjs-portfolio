@@ -1,7 +1,5 @@
 export const metadata = { title: "Experience" };
 
-import { Timeline, TimelineEntry } from "@/components/ui/timeline";
-
 const experiences = [
   {
     company: "CoreView",
@@ -57,33 +55,34 @@ const experiences = [
   },
 ];
 
-const ExperiencePage = () => {
-  const timelineData: TimelineEntry[] = experiences.map((exp) => ({
-    title: `${exp.startDate} – ${exp.endDate}`,
-    content: (
-      <div className="space-y-3 leading-7">
-        <h2 className="font-heading text-2xl font-bold">{exp.company}</h2>
-        <p className="font-medium">
-          {exp.role}
-          {exp.location && ` · ${exp.location}`}
-        </p>
-        <ul className="space-y-2 text-muted-foreground">
-          {exp.responsibilities.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-    ),
-  }));
-
+export default function ExperiencePage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 pt-24 space-y-12">
-      <h1 className="text-4xl sm:text-5xl font-heading font-bold text-foreground">
-        Experience
-      </h1>
-      <Timeline data={timelineData} />
+    <div className="split">
+      <div className="profile">
+        <h1>Experience</h1>
+        <p className="mt-4 text-primary">2015 – Present</p>
+      </div>
+      <div className="divide-y">
+        {experiences.map((exp) => (
+          <article className="py-8 first:pt-0" key={exp.company}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-2xl">{exp.company}</h2>
+              <p className="font-mono text-sm text-muted-foreground">
+                {exp.startDate} – {exp.endDate}
+              </p>
+            </div>
+            <p className="mt-2 font-medium text-primary">
+              {exp.role}
+              {exp.location && ` · ${exp.location}`}
+            </p>
+            <ul className="copy mt-4 space-y-2">
+              {exp.responsibilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
     </div>
   );
-};
-
-export default ExperiencePage;
+}
