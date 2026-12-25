@@ -1,11 +1,8 @@
 import "@/app/styles/global.css";
-import { AnimatedPageTransition } from "@/components/animated-page-transition";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import ThemeProvider from "@/components/theme-provider";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
 import { Toaster } from "@/components/ui/sonner";
-import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 
@@ -35,19 +32,17 @@ export default function RootLayout({
         className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <div className="flex flex-col min-h-screen bg-background/80 backdrop-blur-sm">
-            <AnimatedGridPattern
-              numSquares={30}
-              maxOpacity={0.1}
-              duration={3}
-              className={cn(
-                "[mask-image:radial-gradient(500px_circle_at_center,white,transparent)]",
-                "motion-reduce:hidden inset-x-0 inset-y-[-10%] h-[100%] skew-y-12"
-              )}
-            />
+          <div className="flex min-h-screen flex-col">
+            <a href="#content" className="sr-only focus:not-sr-only focus:p-3">
+              Skip to content
+            </a>
             <Navbar />
-            <main className="relative flex-grow">
-              <AnimatedPageTransition>{children}</AnimatedPageTransition>
+            <main
+              id="content"
+              tabIndex={-1}
+              className="frame grow py-10 md:py-16 lg:py-20"
+            >
+              {children}
             </main>
             <Footer />
             <Toaster />
