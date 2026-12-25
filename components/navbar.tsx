@@ -22,7 +22,7 @@ const pages = [
   { name: "Contact", href: "/contact" },
 ];
 
-const PageList = () => {
+const PageList = ({ onSelect }: { onSelect?: () => void }) => {
   const currentPath = usePathname();
   return (
     <>
@@ -30,8 +30,10 @@ const PageList = () => {
         <li key={page.href}>
           <Link
             href={page.href}
+            aria-current={currentPath === page.href ? "page" : undefined}
+            onClick={onSelect}
             className={cn(
-              "text-sm font-medium transition-colors hover:text-primary",
+              "inline-flex items-center min-h-11 text-sm font-medium transition-colors hover:text-primary",
               currentPath === page.href
                 ? "text-primary font-bold"
                 : "text-muted-foreground"
@@ -46,6 +48,7 @@ const PageList = () => {
 };
 
 const Navbar = () => {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -60,15 +63,19 @@ const Navbar = () => {
     <div className="fixed top-0 left-0 right-0 z-50 flex justify-center py-4">
       <nav
         className={cn(
-          "flex items-center justify-between px-6 py-3 transition-all duration-300 ease-in-out",
+          "flex items-center justify-between px-6 py-3 motion-safe:transition-[width,border-radius] duration-300 ease-in-out",
           "bg-background/70 backdrop-blur-md border border-border shadow-lg",
           scrolled
-            ? "w-[90%] md:w-[70%] lg:w-[50%] rounded-full"
+            ? "w-[90%] md:w-[80%] max-w-4xl rounded-full"
             : "w-[95%] md:w-[85%] rounded-2xl"
         )}
       >
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
+        <Link
+          href="/"
+          aria-label="Giulio Granata home"
+          className="flex items-center gap-2"
+        >
           <div className="relative h-8 w-8 overflow-hidden rounded-full border border-primary/20">
             <Image
               src="/gg-logo.svg"
@@ -92,14 +99,9 @@ const Navbar = () => {
           <div className="hidden md:block">
             <ThemeSwitcher />
           </div>
-          <div className="hidden md:block">
-            <Button asChild size="sm" variant="glow" className="rounded-full">
-              <Link href="/contact">Hire Me</Link>
-            </Button>
-          </div>
 
           {/* Mobile Menu */}
-          <Sheet>
+          <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
                 <MenuIcon className="h-5 w-5" />
@@ -115,15 +117,12 @@ const Navbar = () => {
               </SheetDescription>
               <nav className="flex flex-col gap-4">
                 <ul className="flex flex-col gap-4">
-                  <PageList />
+                  <PageList onSelect={() => setOpen(false)} />
                 </ul>
                 <div className="flex items-center justify-between mt-4 border-t pt-4">
                   <span className="text-sm text-muted-foreground">Theme</span>
                   <ThemeSwitcher />
                 </div>
-                <Button asChild className="w-full mt-2" variant="glow">
-                  <Link href="/contact">Hire Me</Link>
-                </Button>
               </nav>
             </SheetContent>
           </Sheet>
