@@ -1,58 +1,83 @@
-import SocialLinks from "@/components/social-links";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-const Page = () => {
+const work = [
+  {
+    title: "Bespoke in 3D",
+    company: "Tailoor",
+    context:
+      "A browser-based configurator that lets customers see a custom product take shape as they choose its details.",
+    href: "/experience#tailoor",
+  },
+  {
+    title: "Laike.me",
+    company: "Tailoor",
+    context:
+      "Tools for generating product photography with AI, from the image creation interface to subscription management.",
+    href: "/experience#tailoor",
+  },
+  {
+    title: "Patient booking",
+    company: "TuoTempo",
+    context:
+      "One booking flow for different healthcare providers, built with shared React components and a white-label interface.",
+    href: "/experience#tuotempo",
+  },
+];
+
+export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center pt-28 pb-10 min-h-[calc(100svh-80px)] px-4 sm:px-6 lg:px-8 overflow-hidden relative">
-      <div className="max-w-4xl w-full text-center space-y-8 relative z-10">
-        <div className="space-y-4">
-          <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary text-sm font-medium tracking-wide border border-primary/20">
-            Frontend Developer · Milan, Italy
-          </span>
-          <h1 className="text-4xl sm:text-6xl lg:text-8xl font-heading font-bold tracking-tight text-foreground">
-            I&apos;m{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-800 to-cyan-700 dark:from-teal-300 dark:to-cyan-400">
-              Giulio Granata
-            </span>
-          </h1>
-        </div>
-
-        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          I build web applications with Angular, React and Next.js. In over a
-          decade in software, I’ve worked on everything from appointment booking
-          to a 3D configurator for bespoke products.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-          <Button
-            asChild
-            size="lg"
-            className="rounded-full w-full sm:w-auto font-semibold text-md h-12 px-8"
-            variant="glow"
-          >
-            <Link href="/contact">
-              Let&apos;s Talk <ArrowRight className="ml-2 h-4 w-4" />
+    <>
+      <header className="intro">
+        <h1>
+          Giulio <em>Granata</em>
+        </h1>
+        <div className="mt-7 grid gap-4 md:grid-cols-[44%_1fr] md:gap-0">
+          <p className="text-lg font-medium tracking-tight">
+            Frontend developer
+            <br />
+            Milan, Italy
+          </p>
+          <p className="text-lg leading-relaxed tracking-tight sm:text-xl">
+            I’ve spent over a decade in software, working on everything from
+            medical bookings to made-to-order products. Today I work on the
+            Angular frontend at{" "}
+            <Link className="ink" href="/experience#coreview">
+              CoreView
             </Link>
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="rounded-full w-full sm:w-auto font-medium text-md h-12 px-6 border-primary/20 hover:bg-primary/5"
-          >
-            <Link href="/experience">Explore my work</Link>
-          </Button>
+            .
+          </p>
         </div>
-
-        <SocialLinks />
-      </div>
-
-      {/* Background Decorative Elements */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/20 rounded-full blur-3xl -z-10 opacity-20 pointer-events-none motion-safe:animate-pulse" />
-    </div>
+      </header>
+      <section aria-labelledby="work">
+        <h2 id="work" className="label border-b border-foreground pb-3">
+          Selected work
+        </h2>
+        <ol>
+          {work.map(({ title, company, context, href }, index) => (
+            <li key={title} className="border-b">
+              <Link href={href} className="project group">
+                <span className="label text-primary" aria-hidden="true">
+                  0{index + 1}
+                </span>
+                <div>
+                  <h3 className="display group-hover:text-primary">{title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {company}
+                  </p>
+                </div>
+                <p className="col-start-2 row-start-2 leading-relaxed text-muted-foreground md:col-start-3 md:row-start-1">
+                  {context}
+                </p>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="col-start-3 row-start-1 justify-self-end group-hover:text-primary md:col-start-4"
+                />
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
   );
-};
-
-export default Page;
+}

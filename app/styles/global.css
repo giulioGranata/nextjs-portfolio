@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%;
+    --background: 45 33% 97%;
+    --foreground: 30 9% 12%;
 
     --card: 0 0% 100%;
     --card-foreground: 224 71.4% 4.1%;
@@ -13,14 +13,14 @@
     --popover: 0 0% 100%;
     --popover-foreground: 224 71.4% 4.1%;
 
-    --primary: 174.7 83.9% 25%;
+    --primary: 9 79% 38%;
     --primary-foreground: 210 20% 98%;
 
     --secondary: 220 14.3% 95.9%;
     --secondary-foreground: 220.9 39.3% 11%;
 
     --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 41%;
+    --muted-foreground: 35 5% 32%;
 
     --accent: 220 14.3% 95.9%;
     --accent-foreground: 220.9 39.3% 11%;
@@ -28,7 +28,7 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 20% 98%;
 
-    --border: 220 13% 91%;
+    --border: 40 10% 76%;
     --input: 220 13% 91%;
     --ring: 174.7 83.9% 25%;
 
@@ -41,8 +41,8 @@
   }
 
   .dark {
-    --background: 222 47% 11%; /* #0f172a - rich dark blue/slate */
-    --foreground: 210 40% 98%;
+    --background: 30 7% 10%;
+    --foreground: 45 33% 94%;
 
     --card: 222 47% 11%;
     --card-foreground: 210 40% 98%;
@@ -50,14 +50,14 @@
     --popover: 222 47% 11%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 173.4 80.4% 40%; /* Teal 500 */
+    --primary: 12 95% 72%;
     --primary-foreground: 222 47.4% 11.2%;
 
     --secondary: 217 33% 17%;
     --secondary-foreground: 210 40% 98%;
 
     --muted: 217 33% 17%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted-foreground: 42 10% 74%;
 
     --accent: 173.4 80.4% 40%;
     --accent-foreground: 222 47.4% 11.2%;
@@ -65,7 +65,7 @@
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217 33% 17%;
+    --border: 40 5% 32%;
     --input: 217 33% 17%;
     --ring: 173.4 80.4% 40%;
 
@@ -85,14 +85,56 @@
   }
 }
 
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
+@layer components {
+  .intro {
+    padding-block: clamp(3rem, 6vw, 5rem);
   }
-  50% {
-    background-position: 100% 50%;
+  h1,
+  .display {
+    @apply font-heading font-normal;
+    line-height: 1;
+    letter-spacing: -0.025em;
   }
-  100% {
-    background-position: 0% 50%;
+  h1 {
+    font-size: clamp(4rem, 9vw, 7rem);
   }
+  .intro h1 {
+    font-size: min(17vw, 13rem);
+    line-height: 0.95;
+  }
+  h1 em {
+    @apply text-primary;
+  }
+  .display {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+  }
+  .label {
+    @apply font-mono text-xs uppercase tracking-widest;
+  }
+  .ink {
+    @apply underline underline-offset-4 decoration-primary hover:text-primary;
+  }
+  .project {
+    @apply grid items-baseline gap-y-3 py-7;
+    grid-template-columns: 10% 1fr 10%;
+  }
+  @screen md {
+    .project {
+      grid-template-columns: 7% 37% 49% 7%;
+    }
+  }
+  .entry {
+    @apply grid gap-y-3 border-t py-8 md:grid-cols-[44%_1fr];
+  }
+  .entry:target {
+    @apply border-primary;
+  }
+  .entry:target h2 {
+    @apply text-primary;
+  }
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
 }

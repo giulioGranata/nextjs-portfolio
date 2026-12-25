@@ -1,7 +1,5 @@
 export const metadata = { title: "Experience" };
 
-import { Timeline, TimelineEntry } from "@/components/ui/timeline";
-
 const experiences = [
   {
     company: "CoreView",
@@ -57,33 +55,35 @@ const experiences = [
   },
 ];
 
-const ExperiencePage = () => {
-  const timelineData: TimelineEntry[] = experiences.map((exp) => ({
-    title: `${exp.startDate} – ${exp.endDate}`,
-    content: (
-      <div className="space-y-3 leading-7">
-        <h2 className="font-heading text-2xl font-bold">{exp.company}</h2>
-        <p className="font-medium">
-          {exp.role}
-          {exp.location && ` · ${exp.location}`}
-        </p>
-        <ul className="space-y-2 text-muted-foreground">
-          {exp.responsibilities.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-    ),
-  }));
-
+export default function ExperiencePage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 pt-24 space-y-12">
-      <h1 className="text-4xl sm:text-5xl font-heading font-bold text-foreground">
-        Experience
-      </h1>
-      <Timeline data={timelineData} />
-    </div>
+    <>
+      <h1 className="intro">Experience</h1>
+      {experiences.map((exp) => (
+        <article
+          className="entry scroll-mt-6"
+          key={exp.company}
+          id={exp.company.toLowerCase().replaceAll(" ", "-")}
+        >
+          <div>
+            <p className="label mb-3">
+              {exp.startDate} – {exp.endDate}
+            </p>
+            <h2 className="display">{exp.company}</h2>
+          </div>
+          <div>
+            <p className="font-medium">
+              {exp.role}
+              {exp.location && ` · ${exp.location}`}
+            </p>
+            <ul className="mt-4 space-y-3 leading-relaxed text-muted-foreground">
+              {exp.responsibilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </>
   );
-};
-
-export default ExperiencePage;
+}

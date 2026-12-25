@@ -1,6 +1,3 @@
-import { Button } from "@/components/ui/button";
-import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
-
 export const linkedinUrl =
   process.env.NEXT_PUBLIC_LINKEDIN_URL ||
   "https://www.linkedin.com/in/giulio-granata-212687111/";
@@ -8,42 +5,20 @@ const githubUrl =
   process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/giulioGranata";
 const email = process.env.NEXT_PUBLIC_EMAIL;
 
-const SocialLinks = () => {
+export default function SocialLinks() {
   return (
-    <div className="flex justify-center space-x-4">
-      {linkedinUrl && (
-        <Button variant="ghost" size="icon" asChild>
-          <a
-            href={linkedinUrl}
-            aria-label="LinkedIn"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaLinkedin className="h-5 w-5" />
-          </a>
-        </Button>
-      )}
-      {githubUrl && (
-        <Button variant="ghost" size="icon" asChild>
-          <a
-            href={githubUrl}
-            aria-label="GitHub"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaGithub className="h-5 w-5" />
-          </a>
-        </Button>
-      )}
+    <div className="flex gap-5">
+      <a className="ink py-3" href={linkedinUrl}>
+        LinkedIn
+      </a>
+      <a className="ink py-3" href={githubUrl}>
+        GitHub
+      </a>
       {email && (
-        <Button variant="ghost" size="icon" asChild>
-          <a href={`mailto:${email}`} aria-label="Email">
-            <FaEnvelope className="h-5 w-5" />
-          </a>
-        </Button>
+        <a className="ink py-3" href={`mailto:${email}`}>
+          Email
+        </a>
       )}
     </div>
   );
-};
-
-export default SocialLinks;
+}

@@ -42,8 +42,10 @@ const ContactForm = () => {
         <input
           type="text"
           name="name"
+          required
+          aria-label="Your Name"
           placeholder="Your Name"
-          className="w-full px-4 py-3 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full border-b border-muted-foreground bg-transparent py-3 placeholder:text-muted-foreground focus:outline-primary"
           disabled={isPending}
         />
       </div>
@@ -51,8 +53,10 @@ const ContactForm = () => {
         <input
           type="email"
           name="email"
+          required
+          aria-label="Your Email"
           placeholder="Your Email"
-          className="w-full px-4 py-3 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full border-b border-muted-foreground bg-transparent py-3 placeholder:text-muted-foreground focus:outline-primary"
           disabled={isPending}
         />
       </div>
@@ -60,8 +64,10 @@ const ContactForm = () => {
         <input
           type="text"
           name="subject"
+          required
+          aria-label="Subject"
           placeholder="Subject"
-          className="w-full px-4 py-3 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full border-b border-muted-foreground bg-transparent py-3 placeholder:text-muted-foreground focus:outline-primary"
           disabled={isPending}
         />
       </div>
@@ -69,8 +75,10 @@ const ContactForm = () => {
         <textarea
           name="message"
           rows={5}
+          required
+          aria-label="Your Message"
           placeholder="Your Message"
-          className="w-full px-4 py-3 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full border-b border-muted-foreground bg-transparent py-3 placeholder:text-muted-foreground focus:outline-primary"
           disabled={isPending}
         />
       </div>
